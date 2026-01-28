@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Legal Complaint Portal</title>
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --secondary-color: #1e40af;
+            --bg-gradient: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--bg-gradient);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 600px;
+            background: white;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            color: #1f2937;
+            margin-bottom: 30px;
+            font-size: 24px;
+            border-bottom: 2px solid #e5e7eb;
+            padding-bottom: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #4b5563;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 14px;
+            box-sizing: border-box;
+            transition: border-color 0.3s ease;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        button {
+            background: var(--primary-color);
+            color: white;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            width: 100%;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s ease;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background: var(--secondary-color);
+        }
+
+        .note {
+            font-size: 12px;
+            color: #6b7280;
+            margin-top: 15px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Legal Complaint Generator</h2>
+
+    <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" id="name" placeholder="Enter your full name">
+    </div>
+
+    <div class="form-group">
+        <label>Mobile Number</label>
+        <input type="tel" id="mobile" placeholder="Enter 10-digit mobile number">
+    </div>
+
+    <div class="form-group">
+        <label>Residential Address</label>
+        <textarea id="address" rows="2" placeholder="Your complete address"></textarea>
+    </div>
+
+    <div class="form-group">
+        <label>Complaint Details</label>
+        <textarea id="complaint" rows="6" placeholder="Describe the hate content/incident in detail..."></textarea>
+    </div>
+
+    <button onclick="sendEmail()">Open Email Client</button>
+    
+    <p class="note">Note: This will open your default email app (Gmail/Outlook) to send the report.</p>
+</div>
+
+<script>
+function sendEmail() {
+    // Data get karna
+    const name = document.getElementById("name").value.trim();
+    const mobile = document.getElementById("mobile").value.trim();
+    const address = document.getElementById("address").value.trim();
+    const complaint = document.getElementById("complaint").value.trim();
+
+    // Validation
+    if(!name || !complaint) {
+        alert("Please fill in your Name and Complaint details.");
+        return;
+    }
+
+    // Email Settings
+    const recipients = ["zubairrazasiddiqui@gmail.com", "121zub@gmail.com"];
+    const subject = "Legal Complaint: Religious Hate Content Reporting";
+    
+    // Body Formatting
+    const emailBody = `Respected Sir/Madam,
+
+I am writing to formally lodge a complaint regarding the following matter.
+
+PERSONAL DETAILS:
+-----------------
+Name: ${name}
+Mobile: ${mobile}
+Address: ${address}
+
+COMPLAINT DETAILS:
+-----------------
+${complaint}
+
+I request you to kindly review this matter and take appropriate legal action.
+
+Thanking You,
+${name}`;
+
+    // Gmail/Outlook compatible link construction
+    const mailtoUrl = `mailto:${recipients.join(',')}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(emailBody)}`;
+
+    // Open Link
+    window.location.href = mailtoUrl;
+}
+</script>
+
+</body>
+</html>
